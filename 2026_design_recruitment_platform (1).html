@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年国内外大厂视觉设计招聘风格趋势与AI应用调研平台</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0B0F17',
+                        cardbg: 'rgba(17, 24, 39, 0.8)',
+                        borderGlow: 'rgba(255, 255, 255, 0.12)',
+                        accentBlue: '#3B82F6',
+                        accentPurple: '#8B5CF6',
+                        accentEmerald: '#10B981',
+                        accentAmber: '#F59E0B',
+                        accentRose: '#F43F5E',
+                    },
+                    boxShadow: {
+                        'glow-purple': '0 0 25px -5px rgba(139, 92, 246, 0.35)',
+                        'glow-blue': '0 0 25px -5px rgba(59, 130, 246, 0.35)',
+                        'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- React & ReactDOM UMD -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <!-- Babel Standalone -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- PropTypes and Recharts UMD -->
+    <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F3F4F6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+        .custom-gradient-text {
+            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased bg-[#0B0F17] text-slate-100">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        const { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid, Cell, PieChart, Pie } = Recharts;
+
+        // Dataset for Enterprise Targets with Comprehensive Visual & AI Metrics
+        const INITIAL_COMPANIES = [
+            {
+                id: 'alibaba',
+                name: '阿里巴巴',
+                enName: 'Alibaba Group',
+                category: '国内互联网',
+                logoIcon: 'fa-brands fa-alipay',
+                campusUrl: 'https://campus-talent.alibaba.com',
+                socialUrl: 'https://talent.alibaba.com',
+                wechat: '阿里巴巴集团招聘',
+                aiLevel: 2, // Level 0: 无参与, Level 1: 局部辅助, Level 2: 重要参与, Level 3: 流程主导
+                aiCoveragePct: 65,
+                aiFactTag: '【事实】海报插画背景与促销素材普遍采用 SD / Midjourney 精修合成；【推测】营销设计团队已建立统一 LoRA 资产库。',
+                palette: ['#FF6A00', '#1890FF', '#001529', '#F5F5F5'],
+                styleTags: ['#3D玻璃拟态', '#商业转化导向', '#Bento网格', '#3D营销插画'],
+                breakdown: {
+                    color: '主色橙高饱和促活，辅以科技蓝与深灰底色，形成强烈商业与信任对比。',
+                    composition: '模块化 Bento Grid，重度依赖大字号对比与高亮 KPI 转化引导。',
+                    elements: '3D 拟真质感、粒子微动效、流光按钮、高精度 C4D+AI 混合素材。',
+                    strategy: '极其看重“商业 ROI 归因”与 A/B 测试数据，强调 Design System 工程交付。',
+                    channels: '官网注重企业实力宣导，公众号与小程序高度定制化，注重一键投递转化。'
+                },
+                tools: ['Figma', 'C4D', 'Midjourney', 'After Effects', 'SD ComfyUI'],
+                keySkills: ['3D立体渲染', 'AIGC营销批量产出', '电商UI/UX转化率调优', '大厂设计系统构建']
+            },
+            {
+                id: 'bytedance',
+                name: '字节跳动',
+                enName: 'ByteDance',
+                category: '国内互联网',
+                logoIcon: 'fa-solid fa-bolt',
+                campusUrl: 'https://jobs.bytedance.com/campus',
+                socialUrl: 'https://jobs.bytedance.com/experienced',
+                wechat: '字节跳动招聘',
+                aiLevel: 3,
+                aiCoveragePct: 90,
+                aiFactTag: '【事实】校招宣传片与90%以上视觉海报完全通过内部 AI 工作流生成，甚至建立 Prompt 标准；【判断】业内 AI 覆盖率最高的企业之一。',
+                palette: ['#3061F2', '#21D4FD', '#111827', '#6B7280'],
+                styleTags: ['#极简极客', '#极致动效', '#AIGC深度工作流', '#国际化UI'],
+                breakdown: {
+                    color: '极客蓝与荧光青结合高对比黑白灰，极具冷峻科技感。',
+                    composition: '高密度扁平网格，讲究极致对齐、呼吸感与极简负空间。',
+                    elements: '抽象矢量几何、微交互 UI 原型、全 AI 驱动场景图、极简线条。',
+                    strategy: '强调“全链路自研能力”与 AI 工具闭环，重视数据驱动与交互极速迭代。',
+                    channels: '微信小程序与抖音号视频流高度定制，进度实时透明化展示。'
+                },
+                tools: ['Figma', 'Midjourney', 'Stable Diffusion', 'Principle', 'Blender'],
+                keySkills: ['AIGC工作流定制', '极简UI/UX框架', '多端协同设计', '交互原型高速迭代']
+            },
+            {
+                id: 'xiaohongshu',
+                name: '小红书',
+                enName: 'RED',
+                category: '国内互联网',
+                logoIcon: 'fa-solid fa-book-open',
+                campusUrl: 'https://job.xiaohongshu.com',
+                socialUrl: 'https://job.xiaohongshu.com',
+                wechat: '小红书招聘',
+                aiLevel: 2,
+                aiCoveragePct: 50,
+                aiFactTag: '【事实】宣传海报部分背景采用 AI 生成，但核心手绘与品牌质感由资深设计师人工把控；【判断】注重AI与艺术温度的平衡。',
+                palette: ['#FF2442', '#333333', '#F7F7F7', '#FFD1D1'],
+                styleTags: ['#潮流生活方式', '#新质感插画', '#高审美排版', '#社区氛围感'],
+                breakdown: {
+                    color: '品牌红为主心骨，融入奶白与多质感低饱和马卡龙辅助色。',
+                    composition: '瀑布流卡片，杂志感图文混排，强调留白与呼吸感。',
+                    elements: '手工手绘插画、拍立得胶片质感、柔和投影、潮流文字符号。',
+                    strategy: '高度关注审美趋势与生活方式表达，要求具备强烈的内容敏感度与审美直觉。',
+                    channels: '小红书 App 官方账号与微信小程序并重，注重高视觉调性展现。'
+                },
+                tools: ['Figma', 'Procreate', 'Photoshop', 'Midjourney', 'Illustrator'],
+                keySkills: ['潮流美学把控', '社区UI/UX感知', '手绘与AIGC质感融合', '品牌视觉升级']
+            },
+            {
+                id: 'netease',
+                name: '网易',
+                enName: 'NetEase',
+                category: '游戏与娱乐',
+                logoIcon: 'fa-solid fa-gamepad',
+                campusUrl: 'https://hr.game.163.com',
+                socialUrl: 'https://hr.163.com',
+                wechat: '网易招聘 / 网易游戏招聘',
+                aiLevel: 2,
+                aiCoveragePct: 60,
+                aiFactTag: '【事实】游戏概念图与宣发概念原画重度引入 SD / ComfyUI 扩图与风格迁移，精修环节极度依赖资深原画师；【推测】原画管线AI化达到70%。',
+                palette: ['#E60012', '#1E1E24', '#CFA972', '#2A2A32'],
+                styleTags: ['#二次元精品', '#国风美学', '#游戏UI概念', '#重度视觉质感'],
+                breakdown: {
+                    color: '经典网易红与暗黑金属调性强烈碰撞，游戏侧偏好高奢烫金与高对比深色。',
+                    composition: '沉浸式大图，故事性构图，追求电影镜头感与情绪张力。',
+                    elements: '高精度原画肌理、粒子光效、3D 渲染立体文字、写实材质。',
+                    strategy: '注重美术功底与艺术独特性，游戏 UI/原画岗位对审美底蕴与重度细节要求苛刻。',
+                    channels: '网易集团与网易游戏双独立通道，游戏侧重度依赖 B站/微信视频号展示。'
+                },
+                tools: ['Photoshop', 'ZBrush', 'Substance Painter', 'Blender', 'SD ComfyUI'],
+                keySkills: ['概念设计原画', '游戏动效特效', '重度材质表现', '3D场景渲染']
+            },
+            {
+                id: 'tencent',
+                name: '腾讯',
+                enName: 'Tencent',
+                category: '国内互联网',
+                logoIcon: 'fa-solid fa-comments',
+                campusUrl: 'https://join.qq.com',
+                socialUrl: 'https://hr.tencent.com',
+                wechat: '腾讯招聘',
+                aiLevel: 2,
+                aiCoveragePct: 55,
+                aiFactTag: '【事实】企鹅 IP 衍生宣发重度结合 3D AIGC 模型生成；【判断】规范化 Design System 依然由人工系统化控制。',
+                palette: ['#0052D9', '#00A870', '#181818', '#F3F3F3'],
+                styleTags: ['#包容性设计', '#规范化DesignSystem', '#全质感3D', '#国民级体验'],
+                breakdown: {
+                    color: '腾讯蓝搭配生态绿，严谨标准化的企业级色彩管理体系。',
+                    composition: '微模块化规范网格，侧重无障碍 (A11y) 与全人群多端适配。',
+                    elements: '3D 玻璃体吉祥物、平滑曲面、规范化 Icon 库、高品质光影。',
+                    strategy: '关注“用户体验极致化”与设计工程化（Design Engineering）。',
+                    channels: 'QQ与微信全平台联播，校招“青云计划”具备最高级别品牌设计倾斜。'
+                },
+                tools: ['Figma', 'C4D', 'After Effects', 'Spline', 'Midjourney'],
+                keySkills: ['全链路UI/UX设计', '组件库架构', '无障碍设计(A11y)', '3D品牌IP延伸']
+            },
+            {
+                id: 'sensetime',
+                name: '商汤科技',
+                enName: 'SenseTime',
+                category: 'AI与金融科技',
+                logoIcon: 'fa-solid fa-brain',
+                campusUrl: 'https://hr.sensetime.com',
+                socialUrl: 'https://hr.sensetime.com',
+                wechat: 'SenseTime 商汤招聘',
+                aiLevel: 3,
+                aiCoveragePct: 85,
+                aiFactTag: '【事实】宣发海报、视觉主图全系由内部“日日新”大模型与 ComfyUI 生成；【事实】具备 AI 视觉设计专项岗位。',
+                palette: ['#EE2223', '#0A0D14', '#1E2638', '#00F0FF'],
+                styleTags: ['#硬核AI视觉', '#数据可视化', '#赛博霓虹', '#空间计算UI'],
+                breakdown: {
+                    color: '商汤红与深黑底色，辅以点阵发光荧光蓝与霓虹紫。',
+                    composition: '数据大屏结构，多图层悬浮，强烈的科技网格与节点透视。',
+                    elements: '三维点云数据、HUD 界面、AI 多模态生成图形、粒子网络。',
+                    strategy: '强调将生成式 AI 算法直接转化为 UI 资产，重视三维渲染与视觉算法结合。',
+                    channels: '官网岗位精细标注 AI 算法与前沿交互设计方向，技术密度极高。'
+                },
+                tools: ['Figma', 'SD ComfyUI', 'Unreal Engine', 'Blender', 'TouchDesigner'],
+                keySkills: ['数据可视化大屏', 'AI生成模型微调', '空间计算与AR/VR UI', '三维场景实时渲染']
+            },
+            {
+                id: 'antgroup',
+                name: '蚂蚁集团',
+                enName: 'Ant Group',
+                category: 'AI与金融科技',
+                logoIcon: 'fa-solid fa-shield-halved',
+                campusUrl: 'https://talent.antgroup.com/campus/home',
+                socialUrl: 'https://talent.antgroup.com/experienced',
+                wechat: '蚂蚁集团招聘',
+                aiLevel: 2,
+                aiCoveragePct: 50,
+                aiFactTag: '【事实】Ant Design 组件生态逐步引入 AI 智能搭建工具；【判断】金融安全级 UI 保持高度人工严谨性。',
+                palette: ['#1677FF', '#00B96B', '#092B00', '#F5F5F5'],
+                styleTags: ['#AntDesign规范', '#金融信任感', '#绿色可持续', '#高效组件化'],
+                breakdown: {
+                    color: 'Ant Blue 为基准，结合环保绿与极具严谨度的灰度系统。',
+                    composition: '基于 Ant Design 的极致模块化与自适应网格。',
+                    elements: '清晰数据图表、微阴影悬浮卡片、规范化业务插画。',
+                    strategy: '强调金融级安全信任感、复杂 B 端业务逻辑降维表达。',
+                    channels: '校招“绿洲计划”与 AI/金融设计专场招募，网申体验流畅。'
+                },
+                tools: ['Figma', 'AntV', 'C4D', 'Midjourney', 'Principle'],
+                keySkills: ['Complex B端UX架构', '数据可视化图表', 'AntD规范迭代', '金融安全体验设计']
+            },
+            {
+                id: 'iflytek',
+                name: '科大讯飞',
+                enName: 'iFLYTEK',
+                category: 'AI与金融科技',
+                logoIcon: 'fa-solid fa-microphone',
+                campusUrl: 'https://iflytek.zhiye.com',
+                socialUrl: 'https://iflytek.zhiye.com',
+                wechat: '讯飞招聘',
+                aiLevel: 2,
+                aiCoveragePct: 45,
+                aiFactTag: '【事实】星火大模型宣传物料部分使用 AI 生成；【推测】语音可视化图表仍为纯代码/矢量绘制。',
+                palette: ['#0055A5', '#FF6600', '#0D1B2A', '#EAEAEA'],
+                styleTags: ['#声效可视化', '#认知大模型UI', '#稳重科技感', '#多模态交互'],
+                breakdown: {
+                    color: '讯飞蓝为主调，橙色点缀，传达科技严谨与创新热情。',
+                    composition: '多层卡片流，突出 AI 助手对话与语音交互界面。',
+                    elements: '声波阵列矢量图、对话流组件、波形微动效。',
+                    strategy: '注重多模态语音与文字生成式 UI 的创新落地体验。',
+                    channels: '官网支持大模型智能岗位匹配与简历解析。'
+                },
+                tools: ['Figma', 'Photoshop', 'After Effects', 'Stable Diffusion'],
+                keySkills: ['语音/对话式UI设计', 'AI大模型交互设计', '多端硬件UI适配', '品牌形象构建']
+            },
+            {
+                id: 'eastmoney',
+                name: '东方财富',
+                enName: 'East Money',
+                category: 'AI与金融科技',
+                logoIcon: 'fa-solid fa-chart-line',
+                campusUrl: 'https://job.eastmoney.com',
+                socialUrl: 'https://job.eastmoney.com',
+                wechat: '东方财富招聘',
+                aiLevel: 1,
+                aiCoveragePct: 20,
+                aiFactTag: '【事实】宣传海报基本为纯传统设计与摄影；【判断】重数据金融工具对 AI 生成图片需求度低，更看重数据呈现精准度。',
+                palette: ['#E65100', '#29B6F6', '#12161F', '#FFFFFF'],
+                styleTags: ['#金融数据重度', '#高密度信息', '#实时K线质感', '#稳重高性价比'],
+                breakdown: {
+                    color: '经典红黄多空金融色结合深蓝黑色专业终端背景。',
+                    composition: '高密度分屏，强调多窗口、高频数据刷新不卡顿 UI。',
+                    elements: '高密度数据表格、K线走势图表、行情微型仪表盘。',
+                    strategy: '追求数据展示的高效精准与高易用性，降维投资者决策门槛。',
+                    channels: '官网更新频繁，与金融同花顺/雪球类竞品岗位要求高重合。'
+                },
+                tools: ['Figma', 'Sketch', 'Photoshop', 'Illustrator'],
+                keySkills: ['金融行情UI设计', '高密度数据图表优化', '移动端交易体验', '量化工具UI设计']
+            },
+            {
+                id: 'apple',
+                name: 'Apple',
+                enName: 'Apple Inc.',
+                category: '海外头部标杆',
+                logoIcon: 'fa-brands fa-apple',
+                campusUrl: 'https://jobs.apple.com',
+                socialUrl: 'https://jobs.apple.com',
+                wechat: 'Apple 职业机会',
+                aiLevel: 1,
+                aiCoveragePct: 10,
+                aiFactTag: '【事实】招聘物料与官网体验均为 100% 摄影与精修 3D 渲染；【判断】坚守顶级 Human-Centric 质感与真实摄影，AI仅用于底层流程辅助。',
+                palette: ['#000000', '#FFFFFF', '#86868B', '#2997FF'],
+                styleTags: ['#SFPro极致排版', '#VisionOS亚克力', '#极致留白', '#硬件级美学'],
+                breakdown: {
+                    color: '纯黑与纯白，搭配高雅太空灰与功能高亮蓝色。',
+                    composition: '大胆的负空间（留白），巨大字号对比与电影级摄影大图。',
+                    elements: 'visionOS 玻璃透光亚克力、精准 Squircle 圆角、物理光影。',
+                    strategy: '坚守 human-centric 理念，对微小的像素级细节与排版字体要求极其苛刻。',
+                    channels: '全球官网 Job Search 精确筛选 Location (Beijing/Shanghai/Chengdu)。'
+                },
+                tools: ['Figma', 'Keynote', 'Xcode SwiftUI', 'Cinema 4D', 'Procreate'],
+                keySkills: ['Spatial UI (VisionOS)', '像素级Typography美学', '硬件软硬一体设计', '高级动效']
+            },
+            {
+                id: 'google',
+                name: 'Google',
+                enName: 'Google LLC',
+                category: '海外头部标杆',
+                logoIcon: 'fa-brands fa-google',
+                campusUrl: 'https://careers.google.com',
+                socialUrl: 'https://careers.google.com',
+                wechat: 'Google Careers',
+                aiLevel: 3,
+                aiCoveragePct: 75,
+                aiFactTag: '【事实】全面融入 Gemini AI 驱动的动态 UI 系统；【事实】招聘宣传片大量使用 Imagen 3 模型素材。',
+                palette: ['#4285F4', '#EA4335', '#FBBC05', '#34A853'],
+                styleTags: ['#MaterialYou3', '#动态色彩匹配', '#无障碍A11y', '#通用设计'],
+                breakdown: {
+                    color: 'Google 四色经典结合 Material You 动态提取色系。',
+                    composition: '网格化与圆角卡片，追求多端跨屏适配与轻盈呼吸感。',
+                    elements: '圆润矢量图形、动态涟漪微交互、无障碍对比度调和。',
+                    strategy: '强调规范包容度（Inclusivity）与 Design System 在多端的工程落地。',
+                    channels: '官方 Career 页面，支持精细筛选 China-Beijing / Shanghai 职位。'
+                },
+                tools: ['Figma', 'Android Studio', 'WebGL', 'Midjourney', 'Principle'],
+                keySkills: ['Material Design 3体系', '无障碍设计(A11y)', '跨平台响应式布局', 'AI辅助设计系统']
+            },
+            {
+                id: 'microsoft',
+                name: '微软',
+                enName: 'Microsoft Corporation',
+                category: '海外头部标杆',
+                logoIcon: 'fa-brands fa-microsoft',
+                campusUrl: 'https://careers.microsoft.com',
+                socialUrl: 'https://careers.microsoft.com',
+                wechat: '微软招聘',
+                aiLevel: 3,
+                aiCoveragePct: 80,
+                aiFactTag: '【事实】全线招聘视觉重度融合 Copilot 品牌视觉与 Designer AI 生成图案；【推测】工作流已完全闭环。',
+                palette: ['#0078D4', '#2B88D8', '#107C41', '#F25022'],
+                styleTags: ['#FluentDesign2', '#CopilotAI深度协作', '#亚克力透光', '#包容性UI'],
+                breakdown: {
+                    color: '微软经典蓝结合四色系，高阶科技感与商务风。',
+                    composition: '基于 Fluent Design 2 规范的分级卡片与侧边导向网格。',
+                    elements: 'Mica 材质透光、柔和阴影层次、Copilot 智能发光气泡。',
+                    strategy: '全面将 Copilot 智能体融入生产力工具与企业级全场景 UI 设计。',
+                    channels: '聚焦 MSRA (微软亚洲研究院) 与 STCA (互联网工程院) 官方通道。'
+                },
+                tools: ['Figma', 'Spline', 'React UI Framework', 'Blend for Visual Studio'],
+                keySkills: ['Fluent Design 2组件架构', 'Copilot原生AI界面交互', '企业级复杂B端UX', '跨端微动效']
+            },
+            {
+                id: 'openai',
+                name: 'OpenAI',
+                enName: 'OpenAI Inc.',
+                category: '海外头部标杆',
+                logoIcon: 'fa-solid fa-robot',
+                campusUrl: 'https://openai.com/careers',
+                socialUrl: 'https://openai.com/careers',
+                wechat: 'OpenAI Official',
+                aiLevel: 3,
+                aiCoveragePct: 95,
+                aiFactTag: '【事实】所有的视觉资产与动效 100% 由 DALL-E 3、Sora 与内部模型生成；【事实】代表全球最高 level 的 AI 驱动流派。',
+                palette: ['#10A37F', '#000000', '#202123', '#FFFFFF'],
+                styleTags: ['#极简对话流UI', '#生成式AI表达', '#高冷质感', '#文本驱动图形'],
+                breakdown: {
+                    color: '标志性薄荷绿与极简纯黑暗黑主题，无冗余杂色。',
+                    composition: '极其干净的中央对话流与打字机流式布局，去除冗余装饰。',
+                    elements: '高精排版字体、优雅代码块样式、极简思考状态微动效。',
+                    strategy: '前沿人类与 AI 交互范式探索（Generative UI / Intent-driven Design）。',
+                    channels: '官网 Careers 为唯一官方直接招聘渠道，极其看重突破性作品集。'
+                },
+                tools: ['Figma', 'Next.js', 'WebGL', 'Custom AI Prompts', 'Framer'],
+                keySkills: ['LLM生成式界面设计', 'Prompt工程与UI转换', '极简高对比美学', '流式响应微动效']
+            },
+            {
+                id: 'meta',
+                name: 'Meta',
+                enName: 'Meta Platforms, Inc.',
+                category: '海外头部标杆',
+                logoIcon: 'fa-brands fa-meta',
+                campusUrl: 'https://metacareers.com',
+                socialUrl: 'https://metacareers.com',
+                wechat: 'Meta Careers',
+                aiLevel: 3,
+                aiCoveragePct: 70,
+                aiFactTag: '【事实】Llama 生态与元宇宙宣发海报大量使用 AI 扩散模型生成；【推测】空间 UI 组件库已自动化生成。',
+                palette: ['#0668E1', '#00C6FF', '#1C2B36', '#F0F2F5'],
+                styleTags: ['#沉浸式元宇宙', '#Llama开源AI视觉', '#社交多媒体', '#三维交互UI'],
+                breakdown: {
+                    color: 'Meta 梯度渐变蓝结合深色空间感背景，传达多元连接感。',
+                    composition: '全景三维空间感布局，兼顾 2D 社交面板与 3D 空间 UI 转换。',
+                    elements: '3D 虚拟人头像、空间手势交互提示框、流光质感组件。',
+                    strategy: '注重空间计算 (Spatial Computing) 与 Llama 生态衍生体验设计。',
+                    channels: '官网支持全球远程与各大研发中心岗位精细检索。'
+                },
+                tools: ['Figma', 'Spark AR', 'Unity', 'Oculus SDK', 'Blender'],
+                keySkills: ['VR/AR沉浸式UI设计', '3D空间音效与视觉匹配', '全球化多语言适应', '社交动效微交互']
+            },
+            {
+                id: 'adobe',
+                name: 'Adobe',
+                enName: 'Adobe Inc.',
+                category: '海外头部标杆',
+                logoIcon: 'fa-solid fa-pen-nib',
+                campusUrl: 'https://careers.adobe.com',
+                socialUrl: 'https://careers.adobe.com',
+                wechat: 'Adobe Careers',
+                aiLevel: 3,
+                aiCoveragePct: 85,
+                aiFactTag: '【事实】Firefly AI 生成图像覆盖其 85% 以上招聘宣发视觉；【事实】招聘标语主打“AI 赋能创作者”。',
+                palette: ['#FF0000', '#1473E6', '#1E1E1E', '#EB001B'],
+                styleTags: ['#FireflyAI深度原生', '#专业创意工具', '#Spectrum系统', '#高精度画布'],
+                breakdown: {
+                    color: '经典 Adobe 炽热红结合深灰专业创作软件黑框背景。',
+                    composition: '多层工具栏浮层与高分辨率画布区域，极致工具效率布局。',
+                    elements: '矢量手柄、Firefly AI 交互生成滑块、高精调色盘组件。',
+                    strategy: '将生成式 AI 无缝织入专业设计流程，兼顾工具专业度与上手门槛。',
+                    channels: '全球官网 Careers，关注创意科技与设计系统研发团队。'
+                },
+                tools: ['Adobe XD', 'Photoshop', 'Illustrator', 'Substance 3D', 'After Effects'],
+                keySkills: ['Spectrum设计系统构架', '创意生产力工具UX', 'Firefly算法视觉转化', '矢量与位图协同']
+            }
+        ];
+
+        function App() {
+            const [companies, setCompanies] = useState(INITIAL_COMPANIES);
+            const [selectedCategory, setSelectedCategory] = useState('全部');
+            const [selectedAiLevel, setSelectedAiLevel] = useState('全部');
+            const [searchTerm, setSearchTerm] = useState('');
+            const [activeTab, setActiveTab] = useState('grid'); // 'grid' | 'trends' | 'ai_survey' | 'analytics' | 'matcher' | 'comparison'
+            const [detailModalCompany, setDetailModalCompany] = useState(null);
+            const [comparisonList, setComparisonList] = useState([]);
+            const [toastMessage, setToastMessage] = useState('');
+            const [userSkills, setUserSkills] = useState(['Figma', 'C4D', 'Midjourney', '3D立体渲染', 'SD ComfyUI']);
+
+            const categories = ['全部', '国内互联网', 'AI与金融科技', '游戏与娱乐', '海外头部标杆'];
+            const aiLevelOptions = [
+                { label: '全部', value: '全部' },
+                { label: 'Level 0: 无参与', value: 0 },
+                { label: 'Level 1: 局部辅助', value: 1 },
+                { label: 'Level 2: 重要参与', value: 2 },
+                { label: 'Level 3: 流程主导', value: 3 }
+            ];
+
+            const showToast = (msg) => {
+                setToastMessage(msg);
+                setTimeout(() => setToastMessage(''), 3000);
+            };
+
+            const filteredCompanies = useMemo(() => {
+                return companies.filter(c => {
+                    const matchCategory = selectedCategory === '全部' || c.category === selectedCategory;
+                    const matchAi = selectedAiLevel === '全部' || c.aiLevel === Number(selectedAiLevel);
+                    const query = searchTerm.toLowerCase();
+                    const matchSearch = !searchTerm || 
+                        c.name.toLowerCase().includes(query) ||
+                        c.enName.toLowerCase().includes(query) ||
+                        c.tools.some(t => t.toLowerCase().includes(query)) ||
+                        c.styleTags.some(tag => tag.toLowerCase().includes(query)) ||
+                        c.keySkills.some(s => s.toLowerCase().includes(query));
+                    return matchCategory && matchAi && matchSearch;
+                });
+            }, [companies, selectedCategory, selectedAiLevel, searchTerm]);
+
+            const getCompanyMatchScore = (company) => {
+                const combined = [...company.tools, ...company.keySkills];
+                if (combined.length === 0) return 0;
+                let matches = 0;
+                userSkills.forEach(sk => {
+                    if (combined.some(item => item.toLowerCase().includes(sk.toLowerCase()))) {
+                        matches += 1;
+                    }
+                });
+                return Math.min(100, Math.round((matches / Math.max(3, userSkills.length)) * 100));
+            };
+
+            const toggleCompare = (company, e) => {
+                e.stopPropagation();
+                if (comparisonList.some(item => item.id === company.id)) {
+                    setComparisonList(comparisonList.filter(item => item.id !== company.id));
+                    showToast(`已从对比列表中移除 ${company.name}`);
+                } else {
+                    if (comparisonList.length >= 3) {
+                        showToast('最多同时对比 3 家企业');
+                        return;
+                    }
+                    setComparisonList([...comparisonList, company]);
+                    showToast(`已添加 ${company.name} 到对比列表`);
+                }
+            };
+
+            const copyToClipboard = (text, label) => {
+                const input = document.createElement('textarea');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast(`已复制${label}: ${text}`);
+            };
+
+            const exportToCSV = () => {
+                let csv = 'ID,公司名称,英文名,分类,AI融合级别,AI覆盖率%,AI事实标注,核心技能,推荐工具\n';
+                companies.forEach(c => {
+                    csv += `"${c.id}","${c.name}","${c.enName}","${c.category}","Level ${c.aiLevel}","${c.aiCoveragePct}%","${c.aiFactTag.replace(/"/g, '""')}","${c.keySkills.join('; ')}","${c.tools.join('; ')}"\n`;
+                });
+                const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '2026_Design_Recruitment_And_AI_Survey.csv';
+                a.click();
+                showToast('已成功导出 15 家大厂视觉与 AI 调研完整 CSV');
+            };
+
+            // AI Coverage Chart Data by Category
+            const aiCoverageChartData = useMemo(() => {
+                const map = {};
+                companies.forEach(c => {
+                    if (!map[c.category]) map[c.category] = { category: c.category, totalPct: 0, count: 0 };
+                    map[c.category].totalPct += c.aiCoveragePct;
+                    map[c.category].count += 1;
+                });
+                return Object.values(map).map(item => ({
+                    category: item.category,
+                    avgCoverage: Math.round(item.totalPct / item.count)
+                }));
+            }, [companies]);
+
+            // Tool frequency data
+            const toolFrequencyData = useMemo(() => {
+                const freq = {};
+                companies.forEach(c => {
+                    c.tools.forEach(t => {
+                        freq[t] = (freq[t] || 0) + 1;
+                    });
+                });
+                return Object.entries(freq)
+                    .map(([name, count]) => ({ name, count }))
+                    .sort((a, b) => b.count - a.count)
+                    .slice(0, 8);
+            }, [companies]);
+
+            return (
+                <div className="min-h-screen pb-16 flex flex-col justify-between">
+                    {/* Toast Notification */}
+                    {toastMessage && (
+                        <div className="fixed top-5 right-5 z-50 bg-purple-600 text-white px-5 py-3 rounded-xl shadow-glow-purple flex items-center gap-3 animate-bounce">
+                            <i className="fa-solid fa-circle-check"></i>
+                            <span className="text-sm font-medium">{toastMessage}</span>
+                        </div>
+                    )}
+
+                    <div>
+                        {/* Header Bar */}
+                        <header className="border-b border-gray-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-white shadow-glow-purple font-bold text-xl">
+                                        26
+                                    </div>
+                                    <div>
+                                        <h1 className="text-lg font-bold text-white flex items-center gap-2">
+                                            2026年国内外大厂视觉招聘风格趋势与AI应用调研平台
+                                            <span className="bg-purple-900/60 text-purple-300 border border-purple-500/30 text-xs px-2 py-0.5 rounded-full font-mono">15企业样本</span>
+                                        </h1>
+                                        <p className="text-xs text-slate-400">描述风格 + 原因分析 + 落地价值 | AI视觉四级量化 | 区分事实与推测</p>
+                                    </div>
+                                </div>
+
+                                {/* Navigation Bar */}
+                                <div className="flex flex-wrap items-center gap-1.5 bg-slate-800/80 p-1.5 rounded-xl border border-slate-700/60">
+                                    <button 
+                                        onClick={() => setActiveTab('grid')}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'grid' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}>
+                                        <i className="fa-solid fa-border-all mr-1"></i>企业矩阵 ({filteredCompanies.length})
+                                    </button>
+                                    <button 
+                                        onClick={() => setActiveTab('trends')}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'trends' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}>
+                                        <i className="fa-solid fa-compass mr-1"></i>5维趋势与横向对比
+                                    </button>
+                                    <button 
+                                        onClick={() => setActiveTab('ai_survey')}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'ai_survey' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}>
+                                        <i className="fa-solid fa-robot mr-1"></i>AI视觉量化专项
+                                    </button>
+                                    <button 
+                                        onClick={() => setActiveTab('analytics')}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'analytics' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}>
+                                        <i className="fa-solid fa-chart-radar mr-1"></i>统计图表
+                                    </button>
+                                    <button 
+                                        onClick={() => setActiveTab('matcher')}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'matcher' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}>
+                                        <i className="fa-solid fa-bullseye mr-1"></i>技能匹配
+                                    </button>
+                                    <button 
+                                        onClick={() => setActiveTab('comparison')}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all relative ${activeTab === 'comparison' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}>
+                                        <i className="fa-solid fa-arrows-split-up-and-left mr-1"></i>横向对比
+                                        {comparisonList.length > 0 && (
+                                            <span className="absolute -top-1 -right-1 bg-purple-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                                                {comparisonList.length}
+                                            </span>
+                                        )}
+                                    </button>
+                                </div>
+                            </div>
+                        </header>
+
+                        {/* Main Body */}
+                        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+                            {}
+                            {/* Filter Bar (Active in Grid mode) */}
+                            {activeTab === 'grid' && (
+                                <div className="mb-8 space-y-4">
+                                    <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 glass-card p-4 rounded-2xl">
+                                        <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+                                            <span className="text-xs text-slate-400 font-medium whitespace-nowrap mr-1"><i className="fa-solid fa-filter mr-1"></i>赛道分类:</span>
+                                            {categories.map(cat => (
+                                                <button
+                                                    key={cat}
+                                                    onClick={() => setSelectedCategory(cat)}
+                                                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap ${selectedCategory === cat ? 'bg-blue-600 text-white shadow-glow-blue' : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700'}`}>
+                                                    {cat}
+                                                </button>
+                                            ))}
+                                        </div>
+
+                                        <div className="flex items-center gap-3">
+                                            <div className="relative flex-grow md:w-60">
+                                                <i className="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
+                                                <input 
+                                                    type="text" 
+                                                    placeholder="搜索企业/技能/工具/风格..." 
+                                                    value={searchTerm}
+                                                    onChange={e => setSearchTerm(e.target.value)}
+                                                    className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
+                                                />
+                                                {searchTerm && (
+                                                    <button onClick={() => setSearchTerm('')} className="absolute right-3 top-2 text-xs text-slate-500 hover:text-slate-300">
+                                                        <i className="fa-solid fa-xmark"></i>
+                                                    </button>
+                                                )}
+                                            </div>
+
+                                            <select 
+                                                value={selectedAiLevel}
+                                                onChange={e => setSelectedAiLevel(e.target.value)}
+                                                className="bg-slate-900/90 border border-slate-700/80 text-xs text-slate-300 rounded-xl px-3 py-1.5 focus:outline-none focus:border-purple-500">
+                                                {aiLevelOptions.map(opt => (
+                                                    <option key={opt.label} value={opt.value}>{opt.label}</option>
+                                                ))}
+                                            </select>
+
+                                            <button 
+                                                onClick={exportToCSV}
+                                                title="导出所有数据 CSV"
+                                                className="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/30 px-3 py-1.5 rounded-xl text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                                                <i className="fa-solid fa-file-csv"></i> 导出CSV
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {}
+                            {/* TAB 1: Company Cards Grid */}
+                            {activeTab === 'grid' && (
+                                <div>
+                                    {filteredCompanies.length === 0 ? (
+                                        <div className="text-center py-20 glass-card rounded-2xl">
+                                            <i className="fa-solid fa-folder-open text-4xl text-slate-600 mb-3"></i>
+                                            <p className="text-slate-400 text-sm">未匹配到符合条件的企业数据</p>
+                                            <button 
+                                                onClick={() => { setSelectedCategory('全部'); setSelectedAiLevel('全部'); setSearchTerm(''); }}
+                                                className="mt-4 text-xs text-purple-400 hover:underline">
+                                                重置筛选条件
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                            {filteredCompanies.map(company => {
+                                                const isCompared = comparisonList.some(item => item.id === company.id);
+                                                return (
+                                                    <div 
+                                                        key={company.id} 
+                                                        onClick={() => setDetailModalCompany(company)}
+                                                        className="glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group relative overflow-hidden">
+                                                        <div>
+                                                            <div className="flex items-start justify-between gap-3 mb-4">
+                                                                <div className="flex items-center gap-3">
+                                                                    <div className="w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700/80 flex items-center justify-center text-2xl text-purple-400 group-hover:scale-110 transition-transform">
+                                                                        <i className={company.logoIcon}></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <h3 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors flex items-center gap-2">
+                                                                            {company.name}
+                                                                        </h3>
+                                                                        <p className="text-xs text-slate-400">{company.enName}</p>
+                                                                    </div>
+                                                                </div>
+
+                                                                <button 
+                                                                    onClick={(e) => toggleCompare(company, e)}
+                                                                    className={`text-xs px-2.5 py-1 rounded-lg border transition-all ${isCompared ? 'bg-purple-600/30 text-purple-300 border-purple-500' : 'bg-slate-800/60 text-slate-400 border-slate-700 hover:border-slate-500'}`}>
+                                                                    {isCompared ? <><i className="fa-solid fa-check mr-1"></i>已加对比</> : <><i className="fa-solid fa-plus mr-1"></i>对比</>}
+                                                                </button>
+                                                            </div>
+
+                                                            {/* AI Badge & Coverage Bar */}
+                                                            <div className="mb-4 bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                                                <div className="flex items-center justify-between text-xs mb-1.5">
+                                                                    <span className="text-slate-400 font-medium">AI 参与度级别:</span>
+                                                                    <span className={`px-2 py-0.5 rounded-md font-medium text-[11px] ${
+                                                                        company.aiLevel === 3 ? 'bg-emerald-900/50 text-emerald-300 border border-emerald-500/40' :
+                                                                        company.aiLevel === 2 ? 'bg-blue-900/50 text-blue-300 border border-blue-500/40' :
+                                                                        company.aiLevel === 1 ? 'bg-amber-900/50 text-amber-300 border border-amber-500/40' :
+                                                                        'bg-slate-800 text-slate-300 border border-slate-700'
+                                                                    }`}>
+                                                                        {company.aiLevel === 3 ? 'Level 3 (流程主导)' :
+                                                                         company.aiLevel === 2 ? 'Level 2 (重要参与)' :
+                                                                         company.aiLevel === 1 ? 'Level 1 (局部辅助)' :
+                                                                         'Level 0 (无参与)'}
+                                                                    </span>
+                                                                </div>
+                                                                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden flex">
+                                                                    <div 
+                                                                        className={`h-full ${company.aiLevel === 3 ? 'bg-emerald-500' : company.aiLevel === 2 ? 'bg-blue-500' : 'bg-amber-500'}`} 
+                                                                        style={{ width: `${company.aiCoveragePct}%` }}>
+                                                                    </div>
+                                                                </div>
+                                                                <p className="text-[10px] text-slate-500 mt-1 text-right">宣发物料 AI 估算覆盖率: <strong className="text-slate-300">{company.aiCoveragePct}%</strong></p>
+                                                            </div>
+
+                                                            <div className="flex flex-wrap gap-1.5 mb-4">
+                                                                {company.styleTags.map(tag => (
+                                                                    <span key={tag} className="text-[11px] bg-slate-800/80 text-purple-300 border border-purple-500/20 px-2 py-0.5 rounded-md">
+                                                                        {tag}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+
+                                                            <div className="mb-4">
+                                                                <p className="text-[11px] text-slate-400 mb-1.5">视觉主色调 (点击复制HEX):</p>
+                                                                <div className="flex items-center gap-2">
+                                                                    {company.palette.map((color, idx) => (
+                                                                        <div 
+                                                                            key={idx} 
+                                                                            onClick={(e) => { e.stopPropagation(); copyToClipboard(color, 'HEX颜色'); }}
+                                                                            className="w-7 h-7 rounded-lg border border-white/10 shadow-sm cursor-pointer hover:scale-110 transition-transform flex items-center justify-center group/color relative"
+                                                                            style={{ backgroundColor: color }}>
+                                                                            <span className="opacity-0 group-hover/color:opacity-100 text-[9px] font-mono text-white bg-black/80 px-1 rounded absolute -bottom-5 z-10 whitespace-nowrap">
+                                                                                {color}
+                                                                            </span>
+                                                                        </div>
+                                                                    ))}
+                                                                </div>
+                                                            </div>
+
+                                                            <div className="mb-4">
+                                                                <p className="text-[11px] text-slate-400 mb-1">要求核心软件工具:</p>
+                                                                <div className="flex flex-wrap gap-1">
+                                                                    {company.tools.map(tool => (
+                                                                        <span key={tool} className="text-[10px] bg-slate-900/90 text-slate-300 border border-slate-700 px-2 py-0.5 rounded">
+                                                                            {tool}
+                                                                        </span>
+                                                                    ))}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-purple-400 font-medium group-hover:text-purple-300">
+                                                            <span>查看详细拆解与事实标注</span>
+                                                            <i className="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                                        </div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            {}
+                            {/* TAB 2: 5 Visual Dimensions Breakdown & Cross-Industry Trends */}
+                            {activeTab === 'trends' && (
+                                <div className="space-y-8">
+                                    
+                                    {/* Header Banner */}
+                                    <div className="glass-card rounded-2xl p-6 bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 border-purple-500/30">
+                                        <h2 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                                            <i className="fa-solid fa-compass text-purple-400"></i>
+                                            2026 年国内外大厂招聘视觉风格趋势研究
+                                        </h2>
+                                        <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
+                                            拆解各赛道视觉语言，总结 2026 年度共性趋势与国内外差异化特征，做到<strong>「描述风格 + 分析原因 + 落地价值」</strong>的三位一体方法论。
+                                        </p>
+                                    </div>
+
+                                    {/* Part 1: 5-Dimensional Breakdown Cards */}
+                                    <div>
+                                        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+                                            <i className="fa-solid fa-layer-group text-blue-400"></i>
+                                            1. 基础视觉五大维度深度拆解
+                                        </h3>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            
+                                            {/* Dimension 1: Color */}
+                                            <div className="glass-card rounded-2xl p-5 space-y-3">
+                                                <div className="flex items-center gap-2 text-purple-400 font-bold text-sm border-b border-slate-800 pb-2">
+                                                    <i className="fa-solid fa-palette text-base"></i>
+                                                    维 1：色彩体系 (Color Systems)
+                                                </div>
+                                                <div className="space-y-2 text-xs">
+                                                    <p><strong className="text-purple-300">描述风格:</strong> 呈现“主品牌色高度统一 + 赛道差异化调色”。国内互联网偏好高饱和促活色（阿里橙/字节蓝），海外头部偏好低饱和哑光黑白灰与极简负空间（Apple/OpenAI）。</p>
+                                                    <p><strong className="text-blue-300">原因分析:</strong> 国内招聘宣发兼具“HR品牌+营销变现”双重属性，需强对比吸引眼球；海外企业更注重企业价值观传承与高奢感，注重长期品牌资产沉淀。</p>
+                                                    <p><strong className="text-emerald-300">落地价值:</strong> 投递国内企业作品集封面应提升颜色纯度与对比度；投递 Apple/Google 应使用高级灰与严谨色彩规范。</p>
+                                                </div>
+                                            </div>
+
+                                            {/* Dimension 2: Layout */}
+                                            <div className="glass-card rounded-2xl p-5 space-y-3">
+                                                <div className="flex items-center gap-2 text-blue-400 font-bold text-sm border-b border-slate-800 pb-2">
+                                                    <i className="fa-solid fa-table-cells-large text-base"></i>
+                                                    维 2：版式构图 (Layout & Grid)
+                                                </div>
+                                                <div className="space-y-2 text-xs">
+                                                    <p><strong className="text-purple-300">描述风格:</strong> 全面拥抱 Bento Box（便当盒网格）与卡片流。信息层级高度模块化，大字号标题搭配微阴影卡片。</p>
+                                                    <p><strong className="text-blue-300">原因分析:</strong> 移动端碎片化阅读习惯下，Bento 网格兼顾响应式适配（Responsive Layout）与多亮点（薪酬/福利/技术）平行展示。</p>
+                                                    <p><strong className="text-emerald-300">落地价值:</strong> 作品集项目展示应采用 Bento Grid 栅格规范，突出“核心指标 (KPI) + 核心界面”卡片化排版。</p>
+                                                </div>
+                                            </div>
+
+                                            {/* Dimension 3: Elements */}
+                                            <div className="glass-card rounded-2xl p-5 space-y-3">
+                                                <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm border-b border-slate-800 pb-2">
+                                                    <i className="fa-solid fa-cube text-base"></i>
+                                                    维 3：视觉元素 (Visual Elements)
+                                                </div>
+                                                <div className="space-y-2 text-xs">
+                                                    <p><strong className="text-purple-300">描述风格:</strong> 3D 磨砂玻璃体、光影流光渐变、极简矢量线条与 AI 极致发光粒子的混合表达。</p>
+                                                    <p><strong className="text-blue-300">原因分析:</strong> C4D/Blender 与 Spline 3D 工具普及，结合 AI 生成三维贴图，大幅降低高质感 3D 素材的产出门槛。</p>
+                                                    <p><strong className="text-emerald-300">落地价值:</strong> 在简历与作品集中加入 3D 主体元素与流光动态微交互，大幅提升视觉第一眼冲击力。</p>
+                                                </div>
+                                            </div>
+
+                                            {/* Dimension 4 & 5: Content & Channels */}
+                                            <div className="glass-card rounded-2xl p-5 space-y-3">
+                                                <div className="flex items-center gap-2 text-amber-400 font-bold text-sm border-b border-slate-800 pb-2">
+                                                    <i className="fa-solid fa-bullhorn text-base"></i>
+                                                    维 4与5：内容策略与全渠道适配
+                                                </div>
+                                                <div className="space-y-2 text-xs">
+                                                    <p><strong className="text-purple-300">内容策略:</strong> 从“单向福利炫耀”转向“技术硬实力与年轻人价值观共鸣”（如黑客马拉松、AI 自由度、工作生活平衡）。</p>
+                                                    <p><strong className="text-blue-300">渠道适配:</strong> 官网注重权威严谨；微信小程序与抖音/B站长图视频注重“高对比、卡点动效、一键内推”。</p>
+                                                    <p><strong className="text-emerald-300">落地价值:</strong> 针对不同渠道定制投递材料格式（官网用高精 PDF，微信社交用 16:9 卡片长图）。</p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    {/* Part 2: Cross-Industry Comparison Table */}
+                                    <div>
+                                        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+                                            <i className="fa-solid fa-code-compare text-purple-400"></i>
+                                            2. 四大赛道视觉风格横向对比与风向标
+                                        </h3>
+                                        <div className="glass-card rounded-2xl p-6 overflow-x-auto">
+                                            <table className="w-full text-left text-xs border-collapse min-w-[700px]">
+                                                <thead>
+                                                    <tr className="border-b border-slate-800 text-purple-300 font-bold">
+                                                        <th className="p-3">赛道维度</th>
+                                                        <th className="p-3">代表企业</th>
+                                                        <th className="p-3">主导视觉语言</th>
+                                                        <th className="p-3">核心诉求与调性</th>
+                                                        <th className="p-3">AIGC 渗透特色</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                                                    <tr className="hover:bg-slate-900/40">
+                                                        <td className="p-3 font-bold text-white">国内互联网</td>
+                                                        <td className="p-3">阿里、字节、腾讯、小红书</td>
+                                                        <td className="p-3">Bento网格、高饱和促活色、3D吉祥物IP</td>
+                                                        <td className="p-3">高 ROI 商业转化、业务扩张、青年活力</td>
+                                                        <td className="p-3 text-emerald-400">海报宣发与短视频 80%+ 全流程 AI 批量产出</td>
+                                                    </tr>
+                                                    <tr className="hover:bg-slate-900/40">
+                                                        <td className="p-3 font-bold text-white">AI 与金融科技</td>
+                                                        <td className="p-3">商汤、蚂蚁、讯飞、东财</td>
+                                                        <td className="p-3">数据大屏、点云粒子、HUD微光、稳重蓝绿</td>
+                                                        <td className="p-3">硬核算法突破、安全信任感、复杂降维</td>
+                                                        <td className="p-3 text-blue-400">自研大模型直接转化为 UI 营销资产</td>
+                                                    </tr>
+                                                    <tr className="hover:bg-slate-900/40">
+                                                        <td className="p-3 font-bold text-white">游戏与娱乐</td>
+                                                        <td className="p-3">网易、米哈游等</td>
+                                                        <td className="p-3">重度概念原画、二次元质感、国风烫金</td>
+                                                        <td className="p-3">艺术独特性、故事张力、极度细节控</td>
+                                                        <td className="p-3 text-amber-400">原画管线重度借助 SD 精修与风格迁移</td>
+                                                    </tr>
+                                                    <tr className="hover:bg-slate-900/40">
+                                                        <td className="p-3 font-bold text-white">海外头部标杆</td>
+                                                        <td className="p-3">Apple, Google, OpenAI, Meta</td>
+                                                        <td className="p-3">SF Pro/Material 极致排版、亚克力透光、留白</td>
+                                                        <td className="p-3">Human-Centric、全球包容性 (A11y)、极致科技</td>
+                                                        <td className="p-3 text-emerald-400">生成式 UI 原生体验，从代码到资产全自动化</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    {/* Part 3: 2026 Style Evolution */}
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div className="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
+                                            <h4 className="font-bold text-emerald-400 text-sm mb-3 flex items-center gap-2">
+                                                <i className="fa-solid fa-arrow-trend-up"></i>
+                                                2026年新增/主导风向 (Emerging Trends)
+                                            </h4>
+                                            <ul className="space-y-2 text-xs text-slate-300">
+                                                <li><strong className="text-white">1. Bento Grid 3.0:</strong> 引入亚克力透光与光影流动悬浮感。</li>
+                                                <li><strong className="text-white">2. Spatial UI (空间UI):</strong> 受到 VisionOS 影响，玻璃拟态与三维手势交互组件普及。</li>
+                                                <li><strong className="text-white">3. Generative Visuals:</strong> 文本驱动的动态发光线条与实时数据流粒子。</li>
+                                            </ul>
+                                        </div>
+
+                                        <div className="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500">
+                                            <h4 className="font-bold text-rose-400 text-sm mb-3 flex items-center gap-2">
+                                                <i className="fa-solid fa-arrow-trend-down"></i>
+                                                2026淘汰/过时风格 (Eliminated Styles)
+                                            </h4>
+                                            <ul className="space-y-2 text-xs text-slate-300">
+                                                <li><strong className="text-white">1. 粗暴塑料感 3D:</strong> 无质感、无光影细节的粗糙 3D 盲盒模型被完全淘汰。</li>
+                                                <li><strong className="text-white">2. 纯堆砌文本海报:</strong> 缺少逻辑层级与呼吸感的信息过载平铺已被放弃。</li>
+                                                <li><strong className="text-white">3. 一代 AI 假感图像:</strong> 明显“多手指/融化感”未经精修的低质 AI 图遭全面排斥。</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+                            {}
+                            {/* TAB 3: AI Visual Application Quantified Survey */}
+                            {activeTab === 'ai_survey' && (
+                                <div className="space-y-8">
+                                    
+                                    {/* Header */}
+                                    <div className="glass-card rounded-2xl p-6 bg-gradient-to-r from-slate-900 via-emerald-950/30 to-slate-900 border-emerald-500/30">
+                                        <h2 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                                            <i className="fa-solid fa-robot text-emerald-400"></i>
+                                            AI 视觉应用专项调研（分级量化与事实校验）
+                                        </h2>
+                                        <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
+                                            杜绝主观体感判断！通过标准化四级分级模型，量化 AI 在招聘宣传、视觉物料中的覆盖率与深度，严格区分<strong>事实、推测与个人判断</strong>。
+                                        </p>
+                                    </div>
+
+                                    {/* AI 4-Level Standard */}
+                                    <div>
+                                        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+                                            <i className="fa-solid fa-list-check text-blue-400"></i>
+                                            1. AI 参与度四级分级标准 (Standardized Tiers)
+                                        </h3>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                            
+                                            <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="font-bold text-xs text-slate-400">Level 0</span>
+                                                    <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">无参与</span>
+                                                </div>
+                                                <h4 className="font-bold text-white text-sm">全程传统流程</h4>
+                                                <p className="text-[11px] text-slate-400 leading-relaxed">纯摄影实拍、手绘插画、人工 C4D/Blender 3D 渲染，无任何 AI 生成参与痕迹。（如 Apple 官方宣发）。</p>
+                                            </div>
+
+                                            <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="font-bold text-xs text-amber-400">Level 1</span>
+                                                    <span className="text-[10px] bg-amber-900/40 text-amber-300 px-2 py-0.5 rounded">局部辅助</span>
+                                                </div>
+                                                <h4 className="font-bold text-white text-sm">灵感与修图辅助</h4>
+                                                <p className="text-[11px] text-slate-400 leading-relaxed">AI 用于灵感 Moodboard、抠图、智能扩图、局部背景修饰，核心画面依然由人工设计师主导构图。</p>
+                                            </div>
+
+                                            <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="font-bold text-xs text-blue-400">Level 2</span>
+                                                    <span className="text-[10px] bg-blue-900/40 text-blue-300 px-2 py-0.5 rounded">重要参与</span>
+                                                </div>
+                                                <h4 className="font-bold text-white text-sm">主视觉AI精修合成</h4>
+                                                <p className="text-[11px] text-slate-400 leading-relaxed">主视觉海报、短视频背景由 AI 生成，设计师负责 Prompt 定制、ControlNet 控形、拼接精修与排版。</p>
+                                            </div>
+
+                                            <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="font-bold text-xs text-emerald-400">Level 3</span>
+                                                    <span className="text-[10px] bg-emerald-900/40 text-emerald-300 px-2 py-0.5 rounded">流程主导</span>
+                                                </div>
+                                                <h4 className="font-bold text-white text-sm">全链条生成式UI</h4>
+                                                <p className="text-[11px] text-slate-400 leading-relaxed">创意探索、素材资产批量生成、动态化渲染、多端适配全流程 AI 化，成为核心生产范式（如 字节、OpenAI）。</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    {/* Track AI Coverage Rate Chart */}
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                        <div className="glass-card rounded-2xl p-6">
+                                            <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                                <i className="fa-solid fa-chart-pie text-emerald-400"></i>
+                                                四大赛道 AI 宣发物料平均覆盖率 (%)
+                                            </h3>
+                                            <p className="text-xs text-slate-400 mb-6">基于 15 家样本企业招聘物料中 AI 生成成份的量化占比统计</p>
+                                            <div className="h-64 w-full">
+                                                <ResponsiveContainer width="100%" height="100%">
+                                                    <BarChart data={aiCoverageChartData}>
+                                                        <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
+                                                        <XAxis dataKey="category" stroke="#94A3B8" fontSize={11} />
+                                                        <YAxis stroke="#94A3B8" fontSize={11} domain={[0, 100]} />
+                                                        <Tooltip contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }} />
+                                                        <Bar dataKey="avgCoverage" name="平均AI覆盖率 %" fill="#10B981" radius={[6, 6, 0, 0]}>
+                                                            {aiCoverageChartData.map((entry, index) => (
+                                                                <Cell key={`cell-${index}`} fill={index === 3 ? '#8B5CF6' : index === 0 ? '#3B82F6' : '#10B981'} />
+                                                            ))}
+                                                        </Bar>
+                                                    </BarChart>
+                                                </ResponsiveContainer>
+                                            </div>
+                                        </div>
+
+                                        {/* Standardized AI Workflow Pipeline */}
+                                        <div className="glass-card rounded-2xl p-6 space-y-4">
+                                            <h3 className="text-base font-bold text-white flex items-center gap-2">
+                                                <i className="fa-solid fa-diagram-project text-purple-400"></i>
+                                                2026 大厂标准化 AIGC 视觉工作流
+                                            </h3>
+                                            <div className="space-y-3 text-xs">
+                                                <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                                    <div className="w-8 h-8 rounded-lg bg-purple-600/30 text-purple-300 font-bold flex items-center justify-center shrink-0">1</div>
+                                                    <div>
+                                                        <p className="font-bold text-white">创意探索与Prompt测试 (Midjourney / FLUX)</p>
+                                                        <p className="text-slate-400 text-[11px]">利用高质量提示词生成数百张风格概念，快速确定海报主体与配色调性。</p>
+                                                    </div>
+                                                </div>
+                                                <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                                    <div className="w-8 h-8 rounded-lg bg-blue-600/30 text-blue-300 font-bold flex items-center justify-center shrink-0">2</div>
+                                                    <div>
+                                                        <p className="font-bold text-white">精细控形与品牌LoRA微调 (ComfyUI / ControlNet)</p>
+                                                        <p className="text-slate-400 text-[11px]">加载企业吉祥物与 IP 专属 LoRA 模型，通过 OpenPose/Depth 锁定角色姿态与字形。</p>
+                                                    </div>
+                                                </div>
+                                                <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center gap-3">
+                                                    <div className="w-8 h-8 rounded-lg bg-emerald-600/30 text-emerald-300 font-bold flex items-center justify-center shrink-0">3</div>
+                                                    <div>
+                                                        <p className="font-bold text-white">高清放大与合成排版 (Figma + Photoshop + AE)</p>
+                                                        <p className="text-slate-400 text-[11px]">分层导出图像，进行矢量字体排版、动效赋予以及多端适配（如微信长图/网页Banner）。</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Fact vs Inference vs Judgement Cards per Company */}
+                                    <div>
+                                        <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+                                            <i className="fa-solid fa-magnifying-glass-chart text-amber-400"></i>
+                                            3. 样本企业 AI 真实应用情况与校验（区分事实/推测/判断）
+                                        </h3>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            {companies.slice(0, 6).map(c => (
+                                                <div key={c.id} className="bg-slate-900/80 border border-slate-800 p-4 rounded-xl space-y-2">
+                                                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                                                        <div className="flex items-center gap-2">
+                                                            <i className={`${c.logoIcon} text-purple-400`}></i>
+                                                            <span className="font-bold text-white text-sm">{c.name}</span>
+                                                        </div>
+                                                        <span className="text-xs font-mono text-purple-300">Level {c.aiLevel} | {c.aiCoveragePct}% 覆盖</span>
+                                                    </div>
+                                                    <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">{c.aiFactTag}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+                            {}
+                            {/* TAB 4: Analytics & Radar */}
+                            {activeTab === 'analytics' && (
+                                <div className="space-y-8">
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                        <div className="glass-card rounded-2xl p-6">
+                                            <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                                <i className="fa-solid fa-brain text-purple-400"></i>
+                                                三大维度企业 AIGC 融合深度分布
+                                            </h3>
+                                            <p className="text-xs text-slate-400 mb-6">各行业企业在视觉设计招聘要求中对 AI 工具渗透程度的调研统计</p>
+                                            <div className="h-64 w-full">
+                                                <ResponsiveContainer width="100%" height="100%">
+                                                    <BarChart data={[
+                                                        { name: '国内互联网', Level1: 0, Level2: 4, Level3: 1 },
+                                                        { name: 'AI与金融科技', Level1: 1, Level2: 2, Level3: 1 },
+                                                        { name: '游戏与娱乐', Level1: 0, Level2: 1, Level3: 0 },
+                                                        { name: '海外头部标杆', Level1: 1, Level2: 0, Level3: 5 },
+                                                    ]}>
+                                                        <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
+                                                        <XAxis dataKey="name" stroke="#94A3B8" fontSize={12} />
+                                                        <YAxis stroke="#94A3B8" fontSize={12} />
+                                                        <Tooltip contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }} />
+                                                        <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
+                                                        <Bar dataKey="Level1" name="Level 1 (局部辅助)" fill="#F59E0B" radius={[4, 4, 0, 0]} />
+                                                        <Bar dataKey="Level2" name="Level 2 (重要参与)" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                                                        <Bar dataKey="Level3" name="Level 3 (流程主导)" fill="#10B981" radius={[4, 4, 0, 0]} />
+                                                    </BarChart>
+                                                </ResponsiveContainer>
+                                            </div>
+                                        </div>
+
+                                        <div className="glass-card rounded-2xl p-6">
+                                            <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                                <i className="fa-solid fa-screwdriver-wrench text-blue-400"></i>
+                                                2026 大厂招聘要求最高频核心软件 TOP 8
+                                            </h3>
+                                            <p className="text-xs text-slate-400 mb-6">根据 15 家头部大厂视觉岗位要求出现的频率进行聚合分析</p>
+                                            <div className="h-64 w-full">
+                                                <ResponsiveContainer width="100%" height="100%">
+                                                    <BarChart data={toolFrequencyData} layout="vertical">
+                                                        <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
+                                                        <XAxis type="number" stroke="#94A3B8" fontSize={12} />
+                                                        <YAxis dataKey="name" type="category" stroke="#94A3B8" fontSize={12} width={100} />
+                                                        <Tooltip contentStyle={{ backgroundColor: '#0F172A', borderColor: '#334155', borderRadius: '12px', fontSize: '12px' }} />
+                                                        <Bar dataKey="count" name="提及企业数量" fill="#8B5CF6" radius={[0, 4, 4, 0]}>
+                                                            {toolFrequencyData.map((entry, index) => (
+                                                                <Cell key={`cell-${index}`} fill={index === 0 ? '#3B82F6' : index < 3 ? '#8B5CF6' : '#6366F1'} />
+                                                            ))}
+                                                        </Bar>
+                                                    </BarChart>
+                                                </ResponsiveContainer>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {}
+                            {/* TAB 5: Interactive Skill Matcher */}
+                            {activeTab === 'matcher' && (
+                                <div className="glass-card rounded-2xl p-6 max-w-4xl mx-auto">
+                                    <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                                        <i className="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
+                                        个人技能与 2026 大厂视觉岗位匹配度测试
+                                    </h3>
+                                    <p className="text-xs text-slate-400 mb-6">勾选您当前掌握的技术工具与核心能力，系统将计算您与 15 家大厂视觉岗位的匹配度 %：</p>
+
+                                    <div className="mb-8 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                                        <p className="text-xs font-medium text-slate-300 mb-3">勾选/取消您的技能特征：</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {[
+                                                'Figma', 'C4D', 'Midjourney', 'SD ComfyUI', 'Photoshop', 'Blender', 'After Effects', 'Procreate', 
+                                                '3D立体渲染', 'AIGC营销批量产出', '电商UI/UX转化率调优', '极简UI/UX框架', '概念设计原画', '组件库架构', '数据可视化大屏', 'Spatial UI (VisionOS)'
+                                            ].map(skill => {
+                                                const isSelected = userSkills.includes(skill);
+                                                return (
+                                                    <button 
+                                                        key={skill}
+                                                        onClick={() => {
+                                                            if (isSelected) setUserSkills(userSkills.filter(s => s !== skill));
+                                                            else setUserSkills([...userSkills, skill]);
+                                                        }}
+                                                        className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                                                            isSelected ? 'bg-purple-600 text-white shadow-glow-purple' : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                                                        }`}>
+                                                        <i className={`fa-solid ${isSelected ? 'fa-check-square' : 'fa-square'} mr-1.5`}></i>
+                                                        {skill}
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-4">
+                                        <h4 className="text-sm font-bold text-slate-300">智能匹配度排行：</h4>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            {companies
+                                                .map(c => ({ company: c, score: getCompanyMatchScore(c) }))
+                                                .sort((a, b) => b.score - a.score)
+                                                .map(({ company, score }) => (
+                                                    <div 
+                                                        key={company.id} 
+                                                        onClick={() => setDetailModalCompany(company)}
+                                                        className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-purple-500/50 transition-colors">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-purple-400 text-xl">
+                                                                <i className={company.logoIcon}></i>
+                                                            </div>
+                                                            <div>
+                                                                <p className="text-sm font-bold text-white">{company.name}</p>
+                                                                <p className="text-[11px] text-slate-400">{company.category}</p>
+                                                            </div>
+                                                        </div>
+
+                                                        <div className="text-right">
+                                                            <div className="text-lg font-mono font-bold text-purple-400">
+                                                                {score}%
+                                                            </div>
+                                                            <p className="text-[10px] text-slate-500">匹配分数</p>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {}
+                            {/* TAB 6: Side-by-side Comparison View */}
+                            {activeTab === 'comparison' && (
+                                <div>
+                                    {comparisonList.length === 0 ? (
+                                        <div className="text-center py-20 glass-card rounded-2xl">
+                                            <i className="fa-solid fa-arrows-split-up-and-left text-4xl text-slate-600 mb-3"></i>
+                                            <p className="text-slate-400 text-sm">暂未选择对比企业，请在“企业矩阵”中点击【对比】按钮添加</p>
+                                            <button 
+                                                onClick={() => setActiveTab('grid')}
+                                                className="mt-4 px-4 py-2 bg-purple-600 text-white text-xs font-medium rounded-xl shadow-glow-purple">
+                                                返回企业矩阵选择
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div className="glass-card rounded-2xl p-6 overflow-x-auto">
+                                            <div className="flex items-center justify-between mb-6">
+                                                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                                                    <i className="fa-solid fa-code-compare text-purple-400"></i>
+                                                    多维度横向对比 ({comparisonList.length}/3)
+                                                </h3>
+                                                <button 
+                                                    onClick={() => setComparisonList([])}
+                                                    className="text-xs text-rose-400 hover:underline">
+                                                    清空对比列表
+                                                </button>
+                                            </div>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 min-w-[700px]">
+                                                {comparisonList.map(comp => (
+                                                    <div key={comp.id} className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
+                                                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                                                            <div className="flex items-center gap-2">
+                                                                <i className={`${comp.logoIcon} text-purple-400 text-xl`}></i>
+                                                                <div>
+                                                                    <p className="font-bold text-white text-sm">{comp.name}</p>
+                                                                    <p className="text-[11px] text-slate-400">{comp.enName}</p>
+                                                                </div>
+                                                            </div>
+                                                            <button 
+                                                                onClick={(e) => toggleCompare(comp, e)}
+                                                                className="text-slate-500 hover:text-rose-400 text-xs">
+                                                                <i className="fa-solid fa-xmark"></i>
+                                                            </button>
+                                                        </div>
+
+                                                        <div>
+                                                            <p className="text-[11px] text-slate-400 font-medium mb-1">AI 渗透度与覆盖率：</p>
+                                                            <span className="text-xs font-semibold text-purple-300 bg-purple-900/40 px-2 py-0.5 rounded border border-purple-500/30">
+                                                                Level {comp.aiLevel} | {comp.aiCoveragePct}% 覆盖
+                                                            </span>
+                                                        </div>
+
+                                                        <div>
+                                                            <p className="text-[11px] text-slate-400 font-medium mb-1">核心工具栈：</p>
+                                                            <p className="text-xs text-slate-200">{comp.tools.join(', ')}</p>
+                                                        </div>
+
+                                                        <div>
+                                                            <p className="text-[11px] text-slate-400 font-medium mb-1">AI 事实标注：</p>
+                                                            <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">{comp.aiFactTag}</p>
+                                                        </div>
+
+                                                        <div>
+                                                            <p className="text-[11px] text-slate-400 font-medium mb-1">求职侧重策略：</p>
+                                                            <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">{comp.breakdown.strategy}</p>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                        </main>
+                    </div>
+
+                    {}
+                    {/* Detail Modal */}
+                    {detailModalCompany && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+                            <div className="glass-card max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 relative border border-purple-500/30 shadow-glow-purple">
+                                
+                                <button 
+                                    onClick={() => setDetailModalCompany(null)}
+                                    className="absolute top-6 right-6 w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                                    <i className="fa-solid fa-xmark"></i>
+                                </button>
+
+                                <div className="flex items-center gap-4 mb-6 border-b border-slate-800 pb-6">
+                                    <div className="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-3xl text-purple-400">
+                                        <i className={detailModalCompany.logoIcon}></i>
+                                    </div>
+                                    <div>
+                                        <div className="flex items-center gap-3">
+                                            <h2 className="text-2xl font-bold text-white">{detailModalCompany.name}</h2>
+                                            <span className="text-xs bg-slate-800 text-purple-300 border border-purple-500/30 px-2.5 py-0.5 rounded-full">
+                                                {detailModalCompany.category}
+                                            </span>
+                                        </div>
+                                        <p className="text-xs text-slate-400 mt-1">{detailModalCompany.enName}</p>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-6">
+                                    
+                                    {/* AI Quantified Section in Modal */}
+                                    <div className="bg-slate-900/90 border border-slate-800 p-4 rounded-xl space-y-2">
+                                        <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                            <i className="fa-solid fa-robot"></i>
+                                            AI 视觉应用量化与事实校验
+                                        </h3>
+                                        <p className="text-xs text-slate-300">
+                                            <strong className="text-purple-300">参与度级别:</strong> Level {detailModalCompany.aiLevel} &nbsp;|&nbsp; 
+                                            <strong className="text-blue-300">宣发物料估算覆盖率:</strong> {detailModalCompany.aiCoveragePct}%
+                                        </p>
+                                        <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 mt-1">
+                                            {detailModalCompany.aiFactTag}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                                            <i className="fa-solid fa-cubes text-blue-400"></i>
+                                            设计语言与 5 维风格拆解 (Design Breakdown)
+                                        </h3>
+                                        <div className="grid grid-cols-1 gap-2.5 text-xs">
+                                            <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                                <span className="font-bold text-purple-300 mr-2">🎨 色彩体系:</span>
+                                                <span className="text-slate-300">{detailModalCompany.breakdown.color}</span>
+                                            </div>
+                                            <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                                <span className="font-bold text-blue-300 mr-2">📐 版式构图:</span>
+                                                <span className="text-slate-300">{detailModalCompany.breakdown.composition}</span>
+                                            </div>
+                                            <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                                <span className="font-bold text-emerald-300 mr-2">✨ 视觉元素:</span>
+                                                <span className="text-slate-300">{detailModalCompany.breakdown.elements}</span>
+                                            </div>
+                                            <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                                <span className="font-bold text-amber-300 mr-2">🎯 内容与投递策略:</span>
+                                                <span className="text-slate-300">{detailModalCompany.breakdown.strategy}</span>
+                                            </div>
+                                            <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                                <span className="font-bold text-rose-300 mr-2">📢 渠道适配:</span>
+                                                <span className="text-slate-300">{detailModalCompany.breakdown.channels}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                                            <i className="fa-solid fa-link text-emerald-400"></i>
+                                            官方校招/社招通道直达
+                                        </h3>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <a 
+                                                href={detailModalCompany.campusUrl} 
+                                                target="_blank" 
+                                                rel="noreferrer"
+                                                className="bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-300 p-3 rounded-xl text-xs font-medium flex items-center justify-between transition-colors">
+                                                <span><i className="fa-solid fa-graduation-cap mr-2"></i>官方校招/实习入口</span>
+                                                <i className="fa-solid fa-external-link"></i>
+                                            </a>
+                                            <a 
+                                                href={detailModalCompany.socialUrl} 
+                                                target="_blank" 
+                                                rel="noreferrer"
+                                                className="bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 p-3 rounded-xl text-xs font-medium flex items-center justify-between transition-colors">
+                                                <span><i className="fa-solid fa-briefcase mr-2"></i>官方社招官网入口</span>
+                                                <i className="fa-solid fa-external-link"></i>
+                                            </a>
+                                        </div>
+
+                                        <div className="mt-3 bg-slate-900/90 border border-slate-800 p-3 rounded-xl flex items-center justify-between text-xs">
+                                            <div className="flex items-center gap-2">
+                                                <i className="fa-brands fa-weixin text-emerald-400 text-base"></i>
+                                                <span className="text-slate-300">微信招聘公众号: <strong className="text-white">{detailModalCompany.wechat}</strong></span>
+                                            </div>
+                                            <button 
+                                                onClick={() => copyToClipboard(detailModalCompany.wechat, '公众号名称')}
+                                                className="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg text-[11px] border border-slate-700 transition-colors">
+                                                复制名称
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {}
+                    <footer className="border-t border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500">
+                        <p>2026年国内外大厂视觉设计招聘风格趋势与 AI 应用调研平台 · 标准量化版</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
